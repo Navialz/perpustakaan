@@ -1,0 +1,22 @@
+<?php
+// app/Providers/AppServiceProvider.php
+
+namespace App\Providers;
+
+use Illuminate\Pagination\Paginator;
+use Illuminate\Support\ServiceProvider;
+
+class AppServiceProvider extends ServiceProvider
+{
+    public function register(): void
+    {
+        //
+    }
+
+    public function boot(): void
+    {
+        // PENTING: Gunakan pagination Bootstrap 5
+        // Tanpa ini, pagination akan memakai style Tailwind CSS
+        Paginator::useBootstrapFive();
+    }
+}
